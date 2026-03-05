@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Troco Pro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #4e00c2, #8a2be2);
+}
+
+/* Stack Cloud Effect */
+.container{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding:30px;
+    border-radius:20px;
+    width:95%;
+    max-width:400px;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.4),
+        0 5px 15px rgba(0,0,0,0.2);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{ transform: translateY(0px);}
+    50%{ transform: translateY(-10px);}
+    100%{ transform: translateY(0px);}
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#ff0055;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff3366;
+    transform:scale(1.05);
+}
+
+.resultado{
+    margin-top:20px;
+    color:white;
+    font-size:15px;
+    line-height:1.6;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.troco-valor{
+    font-size:20px;
+    font-weight:bold;
+    color:#00ffcc;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💰 Calculadora de Troco</h2>
+
+    <input type="number" id="valorCompra" placeholder="Valor da Compra">
+    <input type="number" id="valorPago" placeholder="Valor Pago">
+
+    <button onclick="calcularTroco()">Calcular Troco</button>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function calcularTroco(){
+    let compra = parseFloat(document.getElementById("valorCompra").value);
+    let pago = parseFloat(document.getElementById("valorPago").value);
+    let resultadoDiv = document.getElementById("resultado");
+
+    if(isNaN(compra) || isNaN(pago)){
+        resultadoDiv.innerHTML = "⚠️ Preencha os valores corretamente.";
+        return;
+    }
+
+    if(pago < compra){
+        resultadoDiv.innerHTML = "❌ Valor pago é menor que o valor da compra.";
+        return;
+    }
+
+    let troco = pago - compra;
+    let trocoRestante = Math.round(troco);
+    
+    let notas = [20000, 10000, 5000, 2000, 1000, 500];
+    let sugestao = "";
+
+    for(let nota of notas){
+        let quantidade = Math.floor(trocoRestante / nota);
+        if(quantidade > 0){
+            sugestao += quantidade + " nota(s) de " + nota + " Kz<br>";
+            trocoRestante -= quantidade * nota;
+        }
+    }
+
+    resultadoDiv.innerHTML = `
+        <div class="troco-valor">Troco: ${troco.toFixed(2)} Kz</div>
+        <br>
+        <strong>Sugestão de Notas:</strong><br>
+        ${sugestao || "Sem necessidade de notas."}
+    `;
+}
+</script>
+
+</body>
+</html>
